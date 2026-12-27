@@ -1,0 +1,60 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="container">
+        <h1>Expense Tracker</h1>
+        <div id="total">Total Expense :₹ 0</div>
+        <div id="add">
+            <h3>Add Expense</h3>
+            <input placeholder="Enter Expense" type="text" id="text123">
+            <input placeholder="Enter Amount" type="number" id="number">
+            <button onclick=add()>Add Expense</button>
+        </div>
+        <div id="list">
+            <h3> Expense List</h3>
+            <ul id="empty">
+
+            </ul>
+        </div>
+
+
+    </div>
+    <script>
+        let textbox = document.getElementById("text123")
+        let numberbox = document.getElementById("number")
+        let parent = document.getElementById("empty")
+        let totalbox = document.getElementById("total")
+        let total = 0;
+        function add()
+        {
+            let s1 = textbox.value;
+            let n1 = Number(numberbox.value)
+            let child = document.createElement("li");
+
+            if(n1<1)
+        {
+            alert("Cannot be 0 or negative")
+            return;
+        }
+
+            total =total+n1
+            totalbox.innerText = "Total Expense : ₹ "+total;
+            child.innerText = s1 +" :Rs " +n1
+            parent.appendChild(child);
+            textbox.value = "";
+            numberbox.value ="";
+
+        }
+    </script>
+    
+</body>
+</html>
+
+
+
